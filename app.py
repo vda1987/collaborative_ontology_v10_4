@@ -33,6 +33,7 @@ BUILTINS = {
     'ENVO': ('ontologies/envo.owl.gz', 'http://purl.obolibrary.org/obo/ENVO_'),
     'HSO': ('ontologies/hso-full.owl', 'https://w3id.org/hso#'),
     'EOL': ('ontologies/eol.owl', 'http://opendata.inra.fr/EOL/EOL_'),
+    'OB-VISLY': ('ontologies/obvisly.owl', 'http://ob-visly.com/apples/'),
     'LeGreNi demo': ('demo_food_system.ttl', ''),
 }
 
