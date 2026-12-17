@@ -1,0 +1,40 @@
+V10.3 test results (2026-12-17)
+
+test_actual_module_and_two_demo_files (__main__.CanvasTests.test_actual_module_and_two_demo_files) ... ok
+test_blank_nodes_are_scoped_per_document (__main__.CanvasTests.test_blank_nodes_are_scoped_per_document) ... ok
+test_disconnected_full_files (__main__.CanvasTests.test_disconnected_full_files) ... ok
+test_edited_checkpoint_preserves_deletions_additions_styles (__main__.CanvasTests.test_edited_checkpoint_preserves_deletions_additions_styles) ... ok
+test_existing_layers_and_source_annotations (__main__.CanvasTests.test_existing_layers_and_source_annotations) ... ok
+test_identity_conflicts_not_label_matching (__main__.CanvasTests.test_identity_conflicts_not_label_matching) ... ok
+test_invalid_or_over_limit_is_atomic (__main__.CanvasTests.test_invalid_or_over_limit_is_atomic) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.471s
+
+OK
+Actual sample + 2 local files: 108 visual nodes, 109 projected relations, 2092 triples after test link.
+test_exact_extraction (__main__.EngineTests.test_exact_extraction) ... ok
+test_intersection_paths (__main__.EngineTests.test_intersection_paths) ... ok
+test_limits (__main__.EngineTests.test_limits) ... ok
+test_relative_iri (__main__.EngineTests.test_relative_iri) ... ok
+test_search_multi (__main__.EngineTests.test_search_multi) ... ok
+test_shared_blank (__main__.EngineTests.test_shared_blank) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.022s
+
+OK
+Real editor JS in Node VM: edit, deletion, custom class, layer visibility, commit TTL, acknowledgement passed.
+Real editor JS mock: cross-file relation and checkpoint export passed.
+Lasso pointer selection, rigid group translation, untouched outside node and exit passed.
+Default property selection and export passed.
+is a structural direction passed.
+Bridge protocol mock: same-editor config update, stale request rejection, TTL forwarding, fresh editor mount passed.
+Python commit of actual editor-generated TTL passed; import, edit, style and deletion retained.
+Cross-file link survived checkpoint and projected reload; replay ignored.
+Default property declaration and is a RDF export verified.
+Invalid staged file rejection kept checkpoint and queue.
+
+Python compile: PASS
+
+Limitations: Streamlit and PyVis are not installed in this runtime. No live browser or visual accessibility test performed. Node VM tests simulate vis and DOM; not browser end-to-end tests.
