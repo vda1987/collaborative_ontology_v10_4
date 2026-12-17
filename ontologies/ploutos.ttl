@@ -1,0 +1,1339 @@
+# baseURI: https://www.tno.nl/agrifood/ontology/ploutos/common
+# imports: http://purl.obolibrary.org/obo/envo.owl
+# imports: http://purl.obolibrary.org/obo/foodon.owl
+# imports: http://www.ontology-of-units-of-measure.org/resource/om-2/
+# imports: http://www.w3.org/2002/07/owl
+# imports: http://www.w3.org/2006/time
+# imports: http://www.w3.org/ns/org.ttl
+# imports: http://www.w3.org/ns/sosa/
+# imports: http://www.w3.org/ns/ssn/
+# imports: https://bimerr.iot.linkeddata.es/def/weather
+# imports: https://gs1.org/voc/
+# imports: https://saref.etsi.org/saref4agri/v1.1.2/
+# prefix: ploutos
+
+@prefix MathM: <http://www.w3.org/1998/Math/MathML> .
+@prefix cybele: <https://w3id.org/cybele/> .
+@prefix envo: <http://purl.obolibrary.org/obo/envo.owl#> .
+@prefix foodie: <http://foodie-cloud.com/model/foodie#> .
+@prefix foodon: <http://purl.obolibrary.org/obo/foodon.owl#> .
+@prefix gs1: <https://gs1.org/voc/> .
+@prefix gs1-new: <https://gs1.org/voc-new/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix om: <http://www.ontology-of-units-of-measure.org/resource/om-2/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ploutos: <https://www.tno.nl/agrifood/ontology/ploutos/common#> .
+@prefix ploutosData: <https://www.tno.nl/agrifood/data/ploutos/common#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s4a: <https://saref.etsi.org/saref4agri/v1.1.2/> .
+@prefix s4agri: <https://saref.etsi.org/saref4agri/> .
+@prefix s4agri-new: <https://saref.etsi.org/saref4agri-new/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix spin: <http://spinrdf.org/spin#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix sw: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix weather: <https://bimerr.iot.linkeddata.es/def/weather#> .
+@prefix weather-new: <https://bimerr.iot.linkeddata.es/def/weather-new#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+foodie:Intervention
+  rdf:type owl:Class ;
+  owl:equivalentClass ploutos:SoilManagementOperation ;
+.
+foodie:Plot
+  rdf:type owl:Class ;
+.
+obo:ENVO_00000078
+  rdf:type owl:Class ;
+.
+obo:ENVO_00001998
+  rdf:type owl:Class ;
+.
+obo:ENVO_01000267
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty weather-new:hasWeatherProperty ;
+      owl:someValuesFrom weather:WeatherProperty ;
+    ] ;
+.
+obo:FOODON_03411266
+  rdf:type owl:Class ;
+  rdfs:label "FOODON 03411266" ;
+  rdfs:subClassOf obo:NCBITaxon_89151 ;
+.
+obo:FOODON_03411439
+  rdf:type owl:Class ;
+  rdfs:label "FOODON 03411439" ;
+  rdfs:subClassOf obo:NCBITaxon_89151 ;
+.
+obo:FOODON_03412072
+  rdf:type owl:Class ;
+  rdfs:label "FOODON 03412072" ;
+  rdfs:subClassOf obo:NCBITaxon_3716 ;
+.
+obo:FOODON_03413355
+  rdf:type owl:Class ;
+  rdfs:label "FOODON 03413355" ;
+  rdfs:subClassOf obo:NCBITaxon_3716 ;
+.
+obo:PATO_0000033
+  rdfs:subClassOf sosa:ObservableProperty ;
+.
+ssn:hasInput
+  rdfs:subPropertyOf owl:topObjectProperty ;
+.
+ssn:hasOutput
+  rdfs:subPropertyOf owl:topObjectProperty ;
+.
+<http://xmlns.com/foaf/0.1/Agent>
+  rdf:type owl:Class ;
+.
+<http://xmlns.com/foaf/0.1/Person>
+  rdf:type owl:Class ;
+.
+weather-new:hasWeatherProperty
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "This property indicates that the atmosphere can have different weather-related properties, such as temperature, wind, humidity, etc." ;
+  rdfs:domain obo:ENVO_01000267 ;
+  rdfs:label "has weather property" ;
+  rdfs:range weather:WeatherProperty ;
+.
+gs1-new:certificateConformityAssessmentOrganization
+  rdf:type rdf:Property ;
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "The organisation that has assessed the conformity of the object (e.g. product, asset, container), party or location to the certification standard."@en ;
+  rdfs:domain gs1:CertificationDetails ;
+  rdfs:isDefinedBy gs1: ;
+  rdfs:label "Certificate Conformity Assessment Organization"@en ;
+  rdfs:range ploutos:ConformityAssessmentOrganization ;
+  sw:term_status "proposed" ;
+.
+gs1-new:productPurpose
+  rdf:type rdf:Property ;
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "1: This property expresses the purpose for which a product that is cultivated is meant, e.g. industrial processing or private consumption"@en ;
+  rdfs:comment "2: For now, this is modelled for simplicity as a string that contains the purpose of the product. In the future, this can be replaced by a class ProductPurpose with more properties than just the name."@en ;
+  rdfs:domain gs1:Product ;
+  rdfs:isDefinedBy gs1: ;
+  rdfs:label "Product Purpose"@en ;
+  rdfs:range rdf:langString ;
+  sw:term_status "proposed" ;
+.
+gs1:AllergenTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Allergen type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:AnatomicalFormCode
+  rdf:type owl:Class ;
+  rdfs:label "Anatomical form code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:CertificationDetails
+  rdfs:comment """gs1-new: The certification details contains a number of properties. See: https://www.gs1.org/voc/CertificationDetails. We propose a few changes to these properties:
+- property gs1:certificationAgency: replace the range of this property from a string to the class of certificate standard owners. For now, we have added the class ploutos:CertificateStandardOwner to the range.
+- property gs1:certificationIdentification: gs1-new: replace the range of this property from a string to the class of certificate identifiers. For now, we have added the class ploutos:AuthoritySpecificCertificateIdentifier to the range.
+- property gs1certificationAgencyURL: change the range to a string instead of an organization. The gs1:certificationAgency needs to have the range of the class of organizations that own a certification standard. This property only needs to point to a string containing the URL of the organization.
+- add a property named gs1:certificateConformityAssessmentOrganization that contains as range the organization that performed the conformity assessment checks for the certificate, this organization includes the specific certificate auditor/reviewer/issuer roles."""@en ;
+  rdfs:comment "gs1-new: We propose to rename this concept to gs1:Certificate as this more intuitively represents the class of certifications issues for an organization, place or product."@en ;
+.
+gs1:CertificationStatus
+  rdf:type owl:Class ;
+  rdfs:label "Certification status" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:CheeseFirmnessCode
+  rdf:type owl:Class ;
+  rdfs:label "Cheese firmness code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:ColourCodeListCode
+  rdf:type owl:Class ;
+  rdfs:label "Colour code list code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:ConsumerLifestageCode
+  rdf:type owl:Class ;
+  rdfs:label "Consumer lifestage code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:ConsumerSalesConditionsCode
+  rdf:type owl:Class ;
+  rdfs:label "Consumer sales conditions code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:DietTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Diet type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:DiscountTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Discount type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:FoodBeverageRefrigerationClaimCode
+  rdf:type owl:Class ;
+  rdfs:label "Food beverage refrigeration claim code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:FoodBeverageTargetUseCode
+  rdf:type owl:Class ;
+  rdfs:label "Food beverage target use code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:FootwearFasteningTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Footwear fastening type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:FreshOrSeawaterFarmedCode
+  rdf:type owl:Class ;
+  rdfs:label "Fresh or seawater farmed code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:GrowingMethodCode
+  rdf:type owl:Class ;
+  rdfs:label "Growing method code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:LevelOfContainmentCode
+  rdf:type owl:Class ;
+  rdfs:label "Level of containment code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:MaturationMethodCode
+  rdf:type owl:Class ;
+  rdfs:label "Maturation method code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:MeasurementPrecisionCode
+  rdf:type owl:Class ;
+  rdfs:label "Measurement precision code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:MeasurementType
+  rdf:type owl:Class ;
+  rdfs:label "Measurement type" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:NonbinaryLogicCode
+  rdf:type owl:Class ;
+  rdfs:label "Nonbinary logic code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:NutrientBasisQuantityCode
+  rdf:type owl:Class ;
+  rdfs:label "Nutrient basis quantity code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:NutritionalClaimTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Nutritional claim type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:OfferRedemptionTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Offer redemption type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:OrganicClaimAgencyCode
+  rdf:type owl:Class ;
+  rdfs:label "Organic claim agency code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:Organization
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ploutos:hasAuthoritySpecificOrganisationIdentifier ;
+      owl:someValuesFrom ploutos:AuthoritySpecificOrganisationIdentifier ;
+    ] ;
+.
+gs1:OrganizationRoleType
+  rdf:type owl:Class ;
+  rdfs:label "Organization role type" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PackagingFeatureCode
+  rdf:type owl:Class ;
+  rdfs:label "Packaging feature code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PackagingFunctionCode
+  rdf:type owl:Class ;
+  rdfs:label "Packaging function code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PackagingMarkedDietAllergenCode
+  rdf:type owl:Class ;
+  rdfs:label "Packaging marked diet allergen code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PackagingMarkedFreeFromCode
+  rdf:type owl:Class ;
+  rdfs:label "Packaging marked free from code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PackagingMarkedLabelAccreditationCode
+  rdf:type owl:Class ;
+  rdfs:label "Packaging marked label accreditation code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PackagingMaterialTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Packaging material type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PackagingRecyclingProcessTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Packaging recycling process type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PackagingRecyclingSchemeCode
+  rdf:type owl:Class ;
+  rdfs:label "Packaging recycling scheme code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PackagingShapeCode
+  rdf:type owl:Class ;
+  rdfs:label "Packaging shape code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PaymentMethod
+  rdf:type owl:Class ;
+  rdfs:label "Payment method" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PreparationTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Preparation type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:PreservationTechniqueCode
+  rdf:type owl:Class ;
+  rdfs:label "Preservation technique code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:ProductYieldTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Product yield type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:ReferencedFileTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Referenced file type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:SeasonParameterCode
+  rdf:type owl:Class ;
+  rdfs:label "Season parameter code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:SecurityMarking
+  rdf:type owl:Class ;
+  rdfs:label "Security marking" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:SensorAlertType
+  rdf:type owl:Class ;
+  rdfs:label "Sensor alert type" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:SharpnessOfCheeseCode
+  rdf:type owl:Class ;
+  rdfs:label "Sharpness of cheese code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:SizeGroupCode
+  rdf:type owl:Class ;
+  rdfs:label "Size group code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:SizeSystemCode
+  rdf:type owl:Class ;
+  rdfs:label "Size system code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:SizeTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Size type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:SourceAnimalCode
+  rdf:type owl:Class ;
+  rdfs:label "Source animal code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:SportingActivityTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Sporting activity type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:TargetConsumerGenderCode
+  rdf:type owl:Class ;
+  rdfs:label "Target consumer gender code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:TradeChannelCode
+  rdf:type owl:Class ;
+  rdfs:label "Trade channel code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:UpperTypeCode
+  rdf:type owl:Class ;
+  rdfs:label "Upper type code" ;
+  rdfs:subClassOf gs1:TypeCode ;
+.
+gs1:certificationAgency
+  rdfs:comment "gs1-new: We propose to replace the range of this property from a string to the class of certificate standard owners. For now, we have added the class ploutos:CertificateStandardOwner to the range."@en ;
+  rdfs:range ploutos:CertificateStandardOwner ;
+.
+gs1:certificationAgencyURL
+  rdfs:comment "gs1-new: We propose to change the range to a string instead of an organization. The gs1:certificationAgency needs to have the range of the class of organizations that own a certification standard. This property only needs to point to a string containing the URL of the organization. For now, we added xsd:string to the range."@en ;
+  rdfs:range xsd:string ;
+.
+gs1:certificationIdentification
+  rdfs:comment "gs1-new: We propose to replace the range of this property from a string to the class of certificate identifiers. For now, we have added the class ploutos:AuthoritySpecificCertificateIdentifier to the range."@en ;
+  rdfs:range ploutos:AuthoritySpecificCertificateIdentifier ;
+.
+gs1:certificationStandard
+  rdfs:comment "gs1-new: We assume that this property relates to the specific certification scheme that was used to check whether the certificate could be issued, e.g., GlobalGAP General Regulations, GlobalGAP Integrated Farm Assurance Control Points & Compliance Criteria version 5.2 for Crops - Fruit & Vegetables"@en ;
+.
+gs1:certificationSubject
+  rdfs:comment "gs1-new: We assume that this property relates to the object that was the target for certification, i.e. a system, process or product. In the food chain, this is usually a product for which all the production systems, processes and procedures have to be checked according to the certification scheme" ;
+.
+s4agri-new:AgriculturalMachine
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of all agricultural machines that are used on the farm"@en ;
+  rdfs:label "Agricultural machine"@en ;
+  rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty s4agri-new:hasGreenhouseGasEmission ;
+      owl:someValuesFrom sosa:Observation ;
+    ] ;
+.
+s4agri-new:CropCycle
+  rdf:type owl:Class ;
+  rdfs:comment "1: This class represents the set of crop cycles. A crop cycle is a single cycle of cultivating a crop from sowing till harvesting. For a multiyear plant or crop, a crop cycle is the period between first leaving until harvesting." ;
+  rdfs:comment "2: A crop cycle has various attributes, such as the parcel on which the crop is being cultivated as well as various dates, such as first leaves date, blossoming date and fruiting date." ;
+  rdfs:comment "3: A s4agri:Crop is equivalent to the class obo:PO_0000003, which contains all or most plant varieties." ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty s4agri-new:hasBlossomingDate ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty s4agri-new:hasEndDatetime ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty s4agri-new:hasFirstLeavesDate ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty s4agri-new:hasFruitingDate ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty s4agri-new:hasStartDatetime ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty s4agri-new:hasToponym ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass s4agri:Crop ;
+      owl:onProperty s4agri:contains ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+.
+s4agri-new:FarmAssociation
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of organizations to which a farm and its farmer can be associated. A farm/farmer might belong to a larger conglomerate of cooperating farms." ;
+  rdfs:subClassOf ploutos:AgrifoodChainActor ;
+.
+s4agri-new:IrrigationSystem
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents all kind of irrigation systems that are used to irrigate the soil of a parcel on a farm." ;
+  rdfs:label "Irrigation system" ;
+  rdfs:subClassOf ssn:System ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:float ;
+      owl:onProperty s4agri-new:hasSprinklerFlow ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:integer ;
+      owl:onProperty s4agri-new:hasNumberOfSprinklers ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:integer ;
+      owl:onProperty s4agri-new:hasNumberOfSprinklersPerPlant ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty s4agri-new:hasIrrigationType ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+.
+s4agri-new:hasAdministrator
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "1: This property expresses the administrator of the parcel, which can be someone else than the farmer that owns the parcel." ;
+  rdfs:comment "2: For now, this is modelled for simplicity as a string that contains the name of the administrator. In the future, this can be replaced by a class person with more properties than just the name." ;
+  rdfs:label "has administrator" ;
+  rdfs:range xsd:string ;
+.
+s4agri-new:hasAppliedAmount
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "This property represents the amount of substance that is applied by an operation in terms of a measure with a numerical value and a unit" ;
+  rdfs:label "has applied amount" ;
+  rdfs:range om:Measure ;
+.
+s4agri-new:hasArea
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "This property expresses the area of a flat object such as a parcel or field on the land in hectares" ;
+  rdfs:label "has area" ;
+  rdfs:range xsd:float ;
+.
+s4agri-new:hasBlossomingDate
+  rdf:type owl:DatatypeProperty ;
+  rdfs:label "has blossoming date" ;
+  rdfs:range xsd:dateTime ;
+.
+s4agri-new:hasCost
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "Here we make the link to the Ontology of units of Measure and enable classes to have a measure with a numerical value and a unit" ;
+  rdfs:label "has cost" ;
+  rdfs:range om:Measure ;
+.
+s4agri-new:hasCropVariety
+  rdf:type owl:DatatypeProperty ;
+  rdfs:label "has crop variety" ;
+  rdfs:range xsd:string ;
+.
+s4agri-new:hasCultivator
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "1: This property expresses the cultivator of the parcel, which can be someone else than the farmer that owns the parcel, and takes care of the cultivation of the crop from seeding to harvesting." ;
+  rdfs:comment "2: For now, this is modelled for simplicity as a string that contains the name of the cultivator. In the future, this can be replaced by a class person with more properties than just the name." ;
+  rdfs:label "has cultivator" ;
+  rdfs:range xsd:string ;
+.
+s4agri-new:hasCycle
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "This is the property that expresses the relationship between a parcel and multiple crop cycles." ;
+  rdfs:label "has cycle" ;
+.
+s4agri-new:hasEndDatetime
+  rdf:type owl:DatatypeProperty ;
+  rdfs:label "has end datetime" ;
+  rdfs:range xsd:dateTime ;
+.
+s4agri-new:hasFarmType
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "This property indicates the type of a farm in the form of a string. Types can be: arable, animal, horticulture, greenhouse, etc." ;
+  rdfs:domain s4agri:Farm ;
+  rdfs:label "has farm type" ;
+  rdfs:range xsd:string ;
+.
+s4agri-new:hasFirstLeavesDate
+  rdf:type owl:DatatypeProperty ;
+  rdfs:label "has first leaves date" ;
+  rdfs:range xsd:dateTime ;
+.
+s4agri-new:hasFruitingDate
+  rdf:type owl:DatatypeProperty ;
+  rdfs:label "has fruiting date" ;
+  rdfs:range xsd:dateTime ;
+.
+s4agri-new:hasFuelConsumption
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "this property indicates the amount of fuel that is used by a machine or during an operation on a parcel in litres" ;
+  rdfs:domain [
+      rdf:type owl:Class ;
+      owl:unionOf (
+          s4agri-new:AgriculturalMachine
+          ploutos:Operation
+        ) ;
+    ] ;
+  rdfs:label "has fuel consumption" ;
+  rdfs:range xsd:float ;
+.
+s4agri-new:hasGreenhouseGasEmission
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "This property indicates that a farm or a machine can have an estimation of the total greenhouse gas emission during a time period of usually a year. The emission is expressed in terms of the amount of kilograms of carbon equivalent per ton of product produced by the farm." ;
+  rdfs:domain [
+      rdf:type owl:Class ;
+      owl:unionOf (
+          s4agri:Farm
+          s4agri-new:AgriculturalMachine
+        ) ;
+    ] ;
+  rdfs:label "has greenhouse gas emission" ;
+  rdfs:range sosa:Observation ;
+.
+s4agri-new:hasGreenhouseGasEmissionEstimationFormula
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "This property indicates the formula that is used to estimate the total greenhouse gas emission of a farm during a time period of usually a year. The emission is expressed in terms of the amount of kilograms of carbon equivalent per ton of product produced by the farm." ;
+  rdfs:domain sosa:Procedure ;
+  rdfs:label "has greenhouse gas emission estimation formula" ;
+  rdfs:range xsd:string ;
+.
+s4agri-new:hasIrrigationType
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain s4agri-new:IrrigationSystem ;
+  rdfs:label "has irrigation type" ;
+  rdfs:range xsd:string ;
+.
+s4agri-new:hasNumberOfSprinklers
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain s4agri-new:IrrigationSystem ;
+  rdfs:label "has number of sprinklers" ;
+  rdfs:range xsd:integer ;
+.
+s4agri-new:hasNumberOfSprinklersPerPlant
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain s4agri-new:IrrigationSystem ;
+  rdfs:label "has number of sprinklers per plant" ;
+  rdfs:range xsd:integer ;
+.
+s4agri-new:hasNutrientConcentration
+  rdf:type owl:ObjectProperty ;
+  rdfs:label "has nutrient concentration" ;
+.
+s4agri-new:hasProducedYield
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "This property represents the amount of yield that is produced by an operation in terms of a measure with a numerical value and a unit" ;
+  rdfs:label "has produced yield" ;
+  rdfs:range om:Measure ;
+.
+s4agri-new:hasSeedRate
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "This property represents the quantity of seed of a crop that is required per hectare of land to sow for optimum crop production" ;
+  rdfs:domain obo:PO_0000003 ;
+  rdfs:label "has seed rate" ;
+  rdfs:range xsd:integer ;
+.
+s4agri-new:hasSprinklerFlow
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "this property indicates the flow of water through the sprinklers of an irrigation system in cubic meters per hour (m3/h)" ;
+  rdfs:domain s4agri-new:IrrigationSystem ;
+  rdfs:label "has sprinkler flow" ;
+  rdfs:range xsd:float ;
+.
+s4agri-new:hasStartDatetime
+  rdf:type owl:DatatypeProperty ;
+  rdfs:label "has start datetime" ;
+  rdfs:range xsd:dateTime ;
+.
+s4agri-new:hasToponym
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "This property expresses the toponym of a parcel, meaning the name of the parcel as it is used by the locals" ;
+  rdfs:label "has toponym" ;
+  rdfs:range xsd:string ;
+.
+s4agri-new:hasTreatedArea
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "Here we make the link to the Ontology of units of Measure and enable classes to have a measure with a numerical value and a unit" ;
+  rdfs:label "has treated area" ;
+  rdfs:range om:Measure ;
+.
+s4agri-new:inRegion
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "1: This property expresses the region in which a parcel is located, meaning the county or province of the parcel." ;
+  rdfs:comment "2: For now, this is modelled as a string for simplicity. In the future, this can be replaced by a class of region with more properties than just the name." ;
+  rdfs:label "in region" ;
+  rdfs:range xsd:string ;
+.
+s4agri-new:isAppliedPer
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "This property represents the area to which an amount of substance is applied by an operation in terms of a measure with a numerical value and a unit" ;
+  rdfs:label "is applied per" ;
+  rdfs:range om:Area ;
+.
+s4agri-new:isPricePer
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "This property represents the unit of the price that needs to be paid for an amount of substance that is applied by an operation in terms of a measure with a numerical value and a unit" ;
+  rdfs:label "is price per" ;
+  rdfs:range om:Unit ;
+.
+s4agri-new:isProducedPer
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "This property represents the area on which a yield is produced by an operation in terms of a measure with a numerical value and a unit" ;
+  rdfs:label "is produced per" ;
+  rdfs:range om:Area ;
+.
+s4agri-new:usesAgriculturalMachinery
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "This property indicates the kind of agricultural machine that is used for a specific operation" ;
+  rdfs:domain ploutos:Operation ;
+  rdfs:label "uses agricultural machinery" ;
+  rdfs:range s4agri-new:AgriculturalMachine ;
+.
+s4agri-new:usesIrrigationSystem
+  rdf:type owl:ObjectProperty ;
+  rdfs:label "uses irrigation system" ;
+  rdfs:range s4agri-new:IrrigationSystem ;
+.
+s4agri-new:usesWeatherStation
+  rdf:type owl:ObjectProperty ;
+  rdfs:label "uses weather station" ;
+  rdfs:range s4agri:WeatherStation ;
+.
+s4agri:Crop
+  rdfs:comment "s4agri-new: This class represents all kinds of cultivated plants that can be grown on a parcel of a farm or more generically on any type of substrate in any kind of environment. It is thus a superclass of a wide variety of different species."@en ;
+  rdfs:comment "s4agri-new: We have defined this class to be equivalent to obo:PO_0000003 which is the concept of a \"whole plant\", in the PO classification, which is reused by the FOODON ontology. Thereby, the ploutos:Crop concept automatically inherits all the subclasses defined in the FOODON ontology under PO_0000003."@en ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty s4agri-new:hasSeedRate ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty s4agri-new:hasCropVariety ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty s4agri:hasName ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  owl:equivalentClass obo:PO_0000003 ;
+.
+s4agri:Farm
+  rdfs:subClassOf ploutos:AgrifoodChainActor ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty s4agri-new:hasFarmType ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty s4agri-new:hasGreenhouseGasEmission ;
+      owl:someValuesFrom sosa:Observation ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty s4agri-new:usesWeatherStation ;
+      owl:someValuesFrom s4agri:WeatherStation ;
+    ] ;
+.
+s4agri:Farmer
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty s4agri:isMemberOf ;
+      owl:someValuesFrom s4agri-new:FarmAssociation ;
+    ] ;
+.
+s4agri:Parcel
+  rdfs:comment "1: This class represents the set of parcels. A parcel is a plot of land, usually a division of a larger area."@en ;
+  rdfs:comment "2: A parcel has various attributes, such as an area, a region, a toponym and an administrator. In addition, the crop that is being cultivated on the parcel has various dates, such as first leaves date, blossoming date and fruiting date. Last but not least, various systems can be used on the parcel for cultivation, such as an irrigation system."@en ;
+  rdfs:subClassOf obo:ENVO_00000114 ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty s4agri-new:hasToponym ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty s4agri-new:inRegion ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass s4agri-new:IrrigationSystem ;
+      owl:onProperty s4agri-new:usesIrrigationSystem ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:float ;
+      owl:onProperty s4agri-new:hasArea ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty s4agri-new:hasAdministrator ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty s4agri-new:hasCultivator ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty s4agri-new:hasCycle ;
+      owl:someValuesFrom s4agri-new:CropCycle ;
+    ] ;
+.
+s4agri:Soil
+  rdfs:comment "s4agri-new: This class represents all kinds of soil. Soil is an environmental material which is primarily composed of minerals, varying proportions of sand, silt, and clay, organic material such as humus, gases, liquids, and a broad range of resident micro- and macroorganisms."@en ;
+  rdfs:subClassOf obo:ENVO_00001998 ;
+.
+s4agri:WateringSystem
+  rdfs:comment "s4agri-new: This concept should be renamed to s4agri:IrrigationSystem. We added the class s4agri:IrrigationSystem, so this s4agri:WateringSystem can be removed"@en ;
+.
+ploutosData:cow-meat-part-1
+  rdf:type owl:NamedIndividual ;
+.
+ploutosData:cow-meat-part-2
+  rdf:type owl:NamedIndividual ;
+.
+ploutosData:cow-meat-part-3
+  rdf:type owl:NamedIndividual ;
+.
+ploutosData:cow-meat-part-packaged-1
+  rdf:type owl:NamedIndividual ;
+.
+ploutosData:cow-meat-part-packaged-2
+  rdf:type owl:NamedIndividual ;
+.
+ploutosData:cow-meat-part-packaged-3
+  rdf:type owl:NamedIndividual ;
+.
+<https://www.tno.nl/agrifood/ontology/ploutos/common>
+  rdf:type owl:Ontology ;
+  spin:imports <http://topbraid.org/spin/owlrl-all> ;
+  owl:imports <http://purl.obolibrary.org/obo/envo.owl> ;
+  owl:imports <http://purl.obolibrary.org/obo/foodon.owl> ;
+  owl:imports om: ;
+  owl:imports <http://www.w3.org/2002/07/owl> ;
+  owl:imports <http://www.w3.org/2006/time> ;
+  owl:imports <http://www.w3.org/ns/org.ttl> ;
+  owl:imports sosa: ;
+  owl:imports ssn: ;
+  owl:imports <https://bimerr.iot.linkeddata.es/def/weather> ;
+  owl:imports gs1: ;
+  owl:imports s4a: ;
+.
+ploutos:AgrifoodChainActor
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents all organizations acting in the agrifood supply chain." ;
+  rdfs:label "Agrifood chain actor" ;
+  rdfs:subClassOf gs1:Organization ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:allValuesFrom xsd:string ;
+      owl:onProperty s4agri:hasName ;
+    ] ;
+.
+ploutos:AuthoritySpecificCertificateIdentifier
+  rdf:type owl:Class ;
+  rdfs:comment "1: An authority specific certificate identifier is an identifier that is issued by an authority, to identify a certificate." ;
+  rdfs:label "Authority specific certificate identifier" ;
+  rdfs:subClassOf ploutos:AuthoritySpecificIdentifier ;
+.
+ploutos:AuthoritySpecificIdentifier
+  rdf:type owl:Class ;
+  rdfs:comment "An authority specific identifier is an identifier that is issued by an authority, to identify an entity that is authorised by the authority, e.g. an organization to be certified or a certificate issued by the authority." ;
+  rdfs:label "Authority specific identifier" ;
+  rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass ploutos:CertificateStandardOwner ;
+      owl:onProperty ploutos:isProvidedBy ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty ploutos:hasIdentifier ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+.
+ploutos:AuthoritySpecificOrganisationIdentifier
+  rdf:type owl:Class ;
+  rdfs:comment "An authority specific identifier is an identifier that is issued by an authority, to identify an organisation. For instance, this can be a GlobalGapNumber: a GGN is a 13-digit number that uniquely identifies each producer and individual member of a producer group in the GLOBALG.A.P. Database. The GGN matches the Global Location Number specification of GS1." ;
+  rdfs:label "Authority specific organisation identifier" ;
+  rdfs:subClassOf ploutos:AuthoritySpecificIdentifier ;
+.
+ploutos:CertificateStandardOwner
+  rdf:type owl:Class ;
+  rdfs:comment "1: This class represents the set of organizations that own certificate standards, such as GlobalGAP or EuroCert. They are also responsible for providing access to certificates that are issued by a conformity assessment organisation after auditing and reviewing the certified object." ;
+  rdfs:comment "2: This class is a subclass of ploutos:AgrifoodChainActor and thus a subclass of gs1:Organization. Consequently, it also contains the properties for a supply chain actor." ;
+  rdfs:label "Certificate standard owner" ;
+  rdfs:subClassOf ploutos:AgrifoodChainActor ;
+.
+ploutos:ChemicalControlOperation
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of operations to protect crop against any kind of pest or disease. It is a specific PestInterventionOperation and uses a specific pesticide with a treatment material is meant for pest prevention, pest monitoring and pest intervention." ;
+  rdfs:label "Crop protection operation" ;
+  rdfs:subClassOf ploutos:PestInterventionOperation ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass om:Area ;
+      owl:onProperty s4agri-new:isAppliedPer ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass om:Measure ;
+      owl:onProperty s4agri-new:hasAppliedAmount ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass om:Measure ;
+      owl:onProperty s4agri-new:hasTreatedArea ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty ploutos:isJustifiedBecause ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ploutos:usesPesticide ;
+      owl:someValuesFrom ploutos:Pesticide ;
+    ] ;
+.
+ploutos:ConformityAssessmentOrganization
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of conformity assessment organizations, such as ControlUnion, SKAL, QMSCert,.... They are responsible for auditing and reviewing the conditions for issuing certifications according to a specific scheme on behalf of a partner in the chain or a governmental organization that requires the specific certificate." ;
+  rdfs:label "Conformity assessment organization" ;
+  rdfs:subClassOf ploutos:AgrifoodChainActor ;
+.
+ploutos:CropManagementOperation
+  rdf:type owl:Class ;
+  rdfs:comment "1: This is the class of crop management operations in which the crop/plant is being treated to enhance the performance, e.g. a crop protection operation or pruning operation" ;
+  rdfs:comment """2: The actsOnCropStage property indicates that the crop management operation acts on a crop that is in a certain crop stage. Crop stages can be:
+1: germination;
+2: leaf development;
+3: formation of side shoots;
+4: stem elongation;
+5: vegetative plant parts;
+6: inflorescence emergence;
+7: flowering;
+8: fruit development;
+9: ripening;
+10: senescence.""" ;
+  rdfs:subClassOf ploutos:Operation ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ploutos:duringCropStage ;
+      owl:someValuesFrom xsd:string ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ploutos:isOperatedOn ;
+      owl:someValuesFrom s4agri:Parcel ;
+    ] ;
+.
+ploutos:CropProtectionOperation
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of operations to protect crop against any kind of pest or disease. It is a specific CropManagementOperation and is meant for pest prevention, pest monitoring and pest intervention." ;
+  rdfs:label "Crop protection operation" ;
+  rdfs:subClassOf ploutos:CropManagementOperation ;
+.
+ploutos:CuttingOperation
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of operations to for cutting a product in pieces for further processing. It is a specific ProductOperation." ;
+  rdfs:subClassOf ploutos:ProductOperation ;
+.
+ploutos:ENVO_00001998_1
+  rdf:type obo:ENVO_00001998 ;
+  rdfs:label "ENVO 00001998 1" ;
+.
+ploutos:FertilizationOperation
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of operations to fertilize the soil on the land of a farm. It is a specific SoilManagementOperation and uses a fertilizer or a specific type and applies this on an area that is treated. A fertilizer is a chemical or natural substance added to soil or land to increase its fertility." ;
+  rdfs:label "Fertilization operation" ;
+  rdfs:subClassOf ploutos:SoilManagementOperation ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass om:Measure ;
+      owl:onProperty s4agri-new:hasTreatedArea ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty ploutos:hasApplicationMethod ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty ploutos:hasFertilizationType ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ploutos:usesFertilizer ;
+      owl:someValuesFrom ploutos:Fertilizer ;
+    ] ;
+.
+ploutos:Fertilizer
+  rdf:type owl:Class ;
+  rdfs:comment "1: This represents the class of fertilizers that are used in fertilization operations to give nutrients to soil, water or another substrate. The FreeDictionary defines it as: \"any of a large number of natural and synthetic materials, including manure and nitrogen, phosphorus, and potassium compounds, spread on or worked into soil to increase its capacity to support plant growth\"." ;
+  rdfs:comment "2: The property hasNutrientConcentration relates to an om:Percentage that has a value and a \"phenomenon\" that indicates for which nutrient the percentage holds. Please check the obo:CHEBI list of concepts to find the correct nutrient to be instantiated." ;
+  rdfs:label "fertilizer" ;
+  rdfs:subClassOf ploutos:TreatmentMaterial ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty s4agri-new:hasNutrientConcentration ;
+      owl:someValuesFrom om:Percentage ;
+    ] ;
+.
+ploutos:FoodCompany
+  rdf:type owl:Class ;
+  rdfs:comment "The class represents all companies that process food or produce food products" ;
+  rdfs:label "Food company" ;
+  rdfs:subClassOf ploutos:AgrifoodChainActor ;
+.
+ploutos:HarvestingOperation
+  rdf:type owl:Class ;
+  rdfs:comment "1: This class represents the set of operations to harvest a product from the land of a farm. " ;
+  rdfs:comment "2: It is a ProductOperation in the sense that it has as input the tree, plant or crop that has produced fruits or vegetables that are ripe for harvesting and as output the harvested fruits/vegetables" ;
+  rdfs:comment "3: It is a CropManagementOperation in the sense that it is the last operation to manage the in a crop cycle on a parcel" ;
+  rdfs:label "Harvesting operation" ;
+  rdfs:subClassOf ploutos:CropManagementOperation ;
+  rdfs:subClassOf ploutos:ProductOperation ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass om:Area ;
+      owl:onProperty s4agri-new:isProducedPer ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass om:Measure ;
+      owl:onProperty s4agri-new:hasProducedYield ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+.
+ploutos:IrrigationOperation
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of operations to irrigate the soil of a parcel of a farm with water. It is a specific SoilManagementOperation." ;
+  rdfs:label "Irrigation operation" ;
+  rdfs:subClassOf ploutos:SoilManagementOperation ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty ploutos:hasCycleDuration ;
+    ] ;
+.
+ploutos:Operation
+  rdf:type owl:Class ;
+  rdfs:comment "An operation is a set of actions on an object performed by a responsible agent during a specific time interval" ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass <http://xmlns.com/foaf/0.1/Agent> ;
+      owl:onProperty ploutos:responsibleAgent ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onClass s4agri-new:AgriculturalMachine ;
+      owl:onProperty s4agri-new:usesAgriculturalMachinery ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:dateTime ;
+      owl:onProperty s4agri-new:hasEndDatetime ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:dateTime ;
+      owl:onProperty s4agri-new:hasStartDatetime ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ploutos:hasWeatherObservation ;
+      owl:someValuesFrom sosa:Observation ;
+    ] ;
+.
+ploutos:PackagingOperation
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of operations to package a product into a larger compound. Packaging is the activity of enclosing or protecting products for distribution, storage, sale, and use. It is a specific ProductOperation." ;
+  rdfs:subClassOf ploutos:ProductOperation ;
+.
+ploutos:PestInterventionOperation
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of operations to protect crop against any kind of pest or disease by intervening current pest attacks with pest control methods. It is a specific CropProtectionOperation." ;
+  rdfs:label "Pest intervention operation" ;
+  rdfs:subClassOf ploutos:CropProtectionOperation ;
+.
+ploutos:PestMonitoringOperation
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of operations to protect crop against any kind of pest or disease by trying to monitor the presence of possible pests. It is a specific CropProtectionOperation." ;
+  rdfs:label "Pest monitoring operation" ;
+  rdfs:subClassOf ploutos:CropProtectionOperation ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ploutos:isTargetedTowards ;
+      owl:someValuesFrom xsd:string ;
+    ] ;
+.
+ploutos:PestPreventionOperation
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of operations to protect crop against any kind of pest or disease by trying to prevent pest attacks. It is a specific CropProtectionOperation." ;
+  rdfs:label "Pest prevention operation" ;
+  rdfs:subClassOf ploutos:CropProtectionOperation ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ploutos:isTargetedTowards ;
+      owl:someValuesFrom xsd:string ;
+    ] ;
+.
+ploutos:Pesticide
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents the set of pesticides. A pesticide is a substance that is meant to control pests. The FreeDictionary defines it as: \"A substance or agent used to kill pests, such as unwanted or harmful insects, rodents, or weeds\"." ;
+  rdfs:label "pesticide" ;
+  rdfs:subClassOf ploutos:TreatmentMaterial ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:time ;
+      owl:onProperty ploutos:hasPreHarvestInterval ;
+    ] ;
+.
+ploutos:PhenologyMonitoringOperation
+  rdf:type owl:Class ;
+  rdfs:comment "This is the class of operations that are executed to monitor the phenological stage of the crop on a parcel." ;
+  rdfs:label "Phenology monitoring operation" ;
+  rdfs:subClassOf ploutos:CropManagementOperation ;
+.
+ploutos:PloughingOperation
+  rdf:type owl:Class ;
+  rdfs:label "Ploughing operation" ;
+  rdfs:subClassOf ploutos:SoilManagementOperation ;
+.
+ploutos:ProductOperation
+  rdf:type owl:Class ;
+  rdfs:comment "An operation on a product where it changes in a meaningful way, e.g., packaging,"@en ;
+  rdfs:subClassOf ploutos:Operation ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ssn:hasInput ;
+      owl:someValuesFrom gs1:Product ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ssn:hasOutput ;
+      owl:someValuesFrom gs1:Product ;
+    ] ;
+.
+ploutos:SoilManagementOperation
+  rdf:type owl:Class ;
+  rdfs:comment "1: This is the class of soil management operations in which certain material is applied to the soil an a parcel to enhance the performance, e.g. a fertilization operation, a spraying operation or an irrigation operation" ;
+  rdfs:comment "2: Wikipedia says: soil management is the application of operations, practices, and treatments to protect soil and enhance its performance (such as soil fertility or soil mechanics). It includes soil conservation, soil amendment, and optimal soil health. See: https://en.wikipedia.org/wiki/Soil_management" ;
+  rdfs:subClassOf ploutos:Operation ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass om:Area ;
+      owl:onProperty s4agri-new:isAppliedPer ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass om:Measure ;
+      owl:onProperty s4agri-new:hasAppliedAmount ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ploutos:isOperatedOn ;
+      owl:someValuesFrom s4agri:Parcel ;
+    ] ;
+.
+ploutos:SprayingOperation
+  rdf:type owl:Class ;
+  rdfs:label "Spraying operation" ;
+  rdfs:subClassOf ploutos:ChemicalControlOperation ;
+.
+ploutos:TreatmentMaterial
+  rdf:type owl:Class ;
+  rdfs:comment "This class represents all material or substances that can be used on a parcel, i.e. in the soil or on the crop, e.g. fertilizers, pesticides, but also water" ;
+  rdfs:label "Treatment material" ;
+  rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty ploutos:hasCommercialName ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass om:Measure ;
+      owl:onProperty s4agri-new:hasCost ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass om:Unit ;
+      owl:onProperty s4agri-new:isPricePer ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ploutos:hasActiveSubstance ;
+      owl:someValuesFrom xsd:string ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty ploutos:isTargetedTowards ;
+      owl:someValuesFrom xsd:string ;
+    ] ;
+.
+ploutos:duringCropStage
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment """This property indicates that a crop management operation acts on a crop that is in a certain crop stage. Crop stages can be:
+1: germination;
+2: leaf development;
+3: formation of side shoots;
+4: stem elongation;
+5: vegetative plant parts;
+6: inflorescence emergence;
+7: flowering;
+8: fruit development;
+9: ripening;
+10: senescence.""" ;
+  rdfs:domain ploutos:CropManagementOperation ;
+  rdfs:label "during crop stage" ;
+  rdfs:range xsd:string ;
+.
+ploutos:hasActiveSubstance
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "1: This property is used by instances of class TreatmentMaterial to indicate the active substance in the treatment material." ;
+  rdfs:comment "2: For now, this is modelled as a string for simplicity. In the future, this can be replaced by a Substance class of which there can be a different types from a vocabulary" ;
+  rdfs:domain ploutos:TreatmentMaterial ;
+  rdfs:label "has active substance" ;
+  rdfs:range xsd:string ;
+.
+ploutos:hasApplicationMethod
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "this property defines the type of methods that can be used for crop fertilization, e.g., broadcasting, foliar, placement, and fertigation." ;
+  rdfs:label "has application method" ;
+  rdfs:range xsd:string ;
+.
+ploutos:hasAuthoritySpecificOrganisationIdentifier
+  rdf:type owl:ObjectProperty ;
+  rdfs:domain gs1:Organization ;
+  rdfs:label "has authority specific organization identifier" ;
+  rdfs:range ploutos:AuthoritySpecificOrganisationIdentifier ;
+.
+ploutos:hasCommercialName
+  rdf:type owl:DatatypeProperty ;
+  rdfs:label "has commercial name" ;
+  rdfs:range xsd:string ;
+.
+ploutos:hasCycleDuration
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "This property represents the duration of a sprinkling cycle period including the soak time, i.e., the time needed for the water to soak into the soil." ;
+  rdfs:domain ploutos:IrrigationOperation ;
+  rdfs:label "has cycle duration" ;
+  rdfs:range <http://www.w3.org/2006/time#Duration> ;
+.
+ploutos:hasFertilizationType
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "this property defines the type of fertilization that is used, e.g., pre-planting." ;
+  rdfs:domain ploutos:FertilizationOperation ;
+  rdfs:label "has fertilization type" ;
+  rdfs:range xsd:string ;
+.
+ploutos:hasIdentifier
+  rdf:type owl:DatatypeProperty ;
+  rdfs:label "has identifier" ;
+  rdfs:range xsd:string ;
+.
+ploutos:hasPreHarvestInterval
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "This property indicates preharvest interval, which is the waiting time between a pesticide application and when a crop can be harvested. During the PHI, the pesticide may be broken down in the plant, or on its surface." ;
+  rdfs:domain ploutos:Pesticide ;
+  rdfs:label "has preharvest interval" ;
+  rdfs:range <http://www.w3.org/2006/time#Duration> ;
+.
+ploutos:hasWeatherObservation
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "This property indicates that an operation can have an observation of a weather phenomenon done during the execution of the operation. Such a weather phenomenon can have influence on the operation and the environment in which the operation is executed." ;
+  rdfs:domain [
+      rdf:type owl:Class ;
+      owl:unionOf (
+          ploutos:Operation
+          s4agri:WeatherStation
+        ) ;
+    ] ;
+  rdfs:label "has weather observation" ;
+  rdfs:range sosa:Observation ;
+.
+ploutos:isJustifiedBecause
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "This property indicates the reason why a chemical control operation and the use of a certain pesticide is justified" ;
+  rdfs:domain ploutos:ChemicalControlOperation ;
+  rdfs:label "is justified because" ;
+  rdfs:range xsd:string ;
+.
+ploutos:isOperatedOn
+  rdf:type owl:ObjectProperty ;
+  rdfs:domain ploutos:SoilManagementOperation ;
+  rdfs:label "is operated on" ;
+.
+ploutos:isProvidedBy
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "This property relates a certificate to the organization that provides the certificate, e.g. GlobalGap, EuroCert, ..." ;
+  rdfs:domain ploutos:AuthoritySpecificIdentifier ;
+  rdfs:label "is provided by" ;
+  rdfs:range ploutos:CertificateStandardOwner ;
+.
+ploutos:isTargetedTowards
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "1: This property expresses the organism towards which a pest prevention operation or a treatment material is targeted, e.g. late blight" ;
+  rdfs:comment "2: For now, this is modelled for simplicity as a string that contains the name of the targeted organism. In the future, this can be replaced by a class Organisms with more properties than just the name." ;
+  rdfs:domain [
+      rdf:type owl:Class ;
+      owl:unionOf (
+          ploutos:TreatmentMaterial
+          ploutos:PestPreventionOperation
+          ploutos:PestMonitoringOperation
+        ) ;
+    ] ;
+  rdfs:label "is targeted towards" ;
+  rdfs:range xsd:string ;
+.
+ploutos:isTechnicallyAuthorizedByDocument
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "This property indicates the link to a document that techincally authorizes a chemical control operation" ;
+  rdfs:domain ploutos:ChemicalControlOperation ;
+  rdfs:label "is technically authorized by document" ;
+  rdfs:range xsd:string ;
+.
+ploutos:responsibleAgent
+  rdf:type owl:ObjectProperty ;
+  rdfs:range <http://xmlns.com/foaf/0.1/Agent> ;
+.
+ploutos:usesFertilizer
+  rdf:type owl:ObjectProperty ;
+  rdfs:label "uses fertilizer" ;
+  rdfs:range ploutos:Fertilizer ;
+.
+ploutos:usesPesticide
+  rdf:type owl:ObjectProperty ;
+  rdfs:label "uses pesticide" ;
+  rdfs:range ploutos:Pesticide ;
+.
