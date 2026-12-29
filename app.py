@@ -36,6 +36,7 @@ BUILTINS = {
     'OB-VISLY': ('ontologies/obvisly.owl', 'http://ob-visly.com/apples/'),
     'Ploutos': ('ontologies/ploutos.ttl', ''),
     'LeGreNi demo': ('demo_food_system.ttl', ''),
+    'Saref4AGRO': ('ontologies/saref4agro.ttl', ''),
 }
 
 @st.cache_resource(show_spinner=False, max_entries=8)
