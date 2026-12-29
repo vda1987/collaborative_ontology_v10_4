@@ -37,6 +37,7 @@ BUILTINS = {
     'Ploutos': ('ontologies/ploutos.ttl', ''),
     'LeGreNi demo': ('demo_food_system.ttl', ''),
     'Saref4AGRI': ('ontologies/saref4agri.ttl', ''),
+    'AGROVOC': ('ontologies/agrovoc_en.nt.gz', 'http://aims.fao.org/aos/agrovoc/'),
 }
 
 @st.cache_resource(show_spinner=False, max_entries=8)
